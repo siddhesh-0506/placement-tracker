@@ -73,13 +73,23 @@ MONGO_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/placement-tracke
 ```
 
 ## Screenshots
-![Application list](docs/list.png)
-![Validation errors](docs/form-validation.png)
-![Edit](docs/edit.png)
-![Filter](docs/filter.png)
-![Backend unreachable](docs/backend-down.png)
 
-Demo video: [PASTE LINK or docs/demo.mp4]
+**Dashboard: add form, search, status filter and application cards**
+![Dashboard](docs/dashboard.png)
+
+**Filtering by status**
+![Filter by status](docs/filter-status.png)
+
+**Server-side validation errors shown in the form**
+![Validation errors](docs/validation-errors.png)
+
+**Empty state and required-field errors**
+![Empty state](docs/empty-state.png)
+
+**Delete confirmation**
+![Delete confirmation](docs/delete-confirm.png)
+
+Demo video: https://drive.google.com/file/d/1Wt4rIJNIqJ05G7Io5C0wMMD2t0kwBfN4/view?usp=drive_link
 
 ## AI development experience: Code0
 I used the Code0 VS Code extension (OpenRouter, Auto free model) throughout development. What I asked for, what it produced, and what I checked myself:
@@ -89,7 +99,7 @@ I used the Code0 VS Code extension (OpenRouter, Auto free model) throughout deve
 3. **Debugging with an API test script.** I tested every endpoint by hand. Three requests returned a generic 500: a search containing `(` (unescaped regex), a malformed id and a missing id. I asked Code0 to diagnose them; that session ended without a fix, so I made the fixes: regex escaping, `CastError` returning 400, and 404 for missing records. I also confirmed `runValidators` is on for updates.
 4. **React API helper and form.** Code0 generated `api/applications.js` and `ApplicationForm.jsx`, which show server validation messages. In the same run it also edited two server files I had not asked it to touch and broke the backend. I compared the changes with `git diff`, restored the verified versions with `git restore`, and continued.
 
-I also used another AI assistant for debugging help and to draft some React components (list, card, filters, App wiring). I reviewed and tested all code and can explain it. [KEEP OR EDIT THIS LINE SO IT IS TRUE FOR YOU]
+I also used another AI assistant for debugging help and to draft some React components (list, card, filters, App wiring). I reviewed and tested all code and can explain it. 
 
 Free-tier note: the model's daily request limit was hit during the frontend step, which is why part of the UI was written without Code0.
 
